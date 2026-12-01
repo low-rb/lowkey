@@ -10,6 +10,8 @@ module Lowkey
     include Query
 
     attr_accessor :definitions, :dependencies
+    # The full names of the constants the file assigns, like "Tag" or "Status404Node::COUNT".
+    attr_reader :constants
 
     def initialize(root_node:, source:)
       super(name: nil, source:)
@@ -18,6 +20,7 @@ module Lowkey
 
       @definitions = {}
       @dependencies = Set.new
+      @constants = Set.new
     end
 
     def [](keypath)

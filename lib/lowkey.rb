@@ -116,8 +116,9 @@ module Lowkey
       keys[project_path] = file_proxy if project_path != file_proxy.file_path
     end
 
+    # Constants a file assigns, like "Tag = Data.define", are mapped to it as its classes and modules are.
     def map_definitions(file_proxy:)
-      file_proxy.definitions.each_key do |namespace|
+      [*file_proxy.definitions.keys, *file_proxy.constants].each do |namespace|
         keys[namespace] ||= []
         keys[namespace] << file_proxy
       end
