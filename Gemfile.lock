@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    lowkey (0.7.5)
+    lowkey (0.7.7)
       prism
 
 GEM

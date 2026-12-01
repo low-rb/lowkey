@@ -5,6 +5,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Minor features that don't break backwards compatibility are released as patches.
 
+## 0.7.7
+
+### Added
+
+- Note the constants a file assigns, like `Tag = Data.define` or `COUNT = 5` in a class, in `file_proxy.constants`, and map them to the file as its classes are, so `Lowkey['Tag']` finds it
+- Note the constants a file uses, like `Tag.new`, in its dependencies by the namespace they're used in, so a loader can find the file that defines each
+
+### Fixed
+
+- Map a file with a syntax error rather than raising `undefined method 'start_with?' for nil`, so Ruby can report the error when the file loads
+
 ## 0.7.6
 
 ### Fixed
