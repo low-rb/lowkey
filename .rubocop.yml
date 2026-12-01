@@ -26,6 +26,8 @@ Metrics/CyclomaticComplexity:
 AllCops:
   Exclude:
     - '**/*.rbx'
+    # A file with a syntax error on purpose.
+    - 'spec/fixtures/unfinished.rb'
 
 # Support LowType return value "-> { T }" syntax.
 Style/TrailingBodyOnMethodDefinition:

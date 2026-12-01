@@ -85,8 +85,8 @@ module Lowkey
         indent = lines[index].split('def').first
 
         while end_index.nil?
-          end_index = index if lines[index].nil?
-          end_index = index if lines[index].start_with?("#{indent}end")
+          # A file that ends before the method's "end", like one with a syntax error, ends the method at its last line.
+          end_index = index if lines[index].nil? || lines[index].start_with?("#{indent}end")
           index += 1
         end
 
