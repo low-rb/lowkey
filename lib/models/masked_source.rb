@@ -24,8 +24,14 @@ module Lowkey
 
     # The line ranges of the bodies of methods with an error in them.
     def unparsed_bodies
-      # An error at the end of the file, like a missing "end", is on the line after its last.
-      @error_lines.filter_map { |line| body_around([line, @lines.count].min - 1) }.uniq
+      @error_lines.each_with_object([]) do |line, bodies|
+        # An error at the end of the file, like a missing "end", is on the line after its last.
+        index = [line, @lines.count].min - 1
+        next if bodies.any? { it.cover?(index) }
+
+        body = body_around(index)
+        bodies << body if body
+      end
     end
 
     # The body of the method an error's in: from the line after its "def" to the line before its lined up "end".
@@ -33,8 +39,8 @@ module Lowkey
       def_index = error_index.downto(0).find { |index| @lines[index].match?(DEF_PATTERN) }
       return unless def_index
 
-      indent = @lines[def_index][DEF_PATTERN, 1]
-      end_index = ((def_index + 1)...@lines.count).find { |index| @lines[index].match?(/\A#{indent}end\b/) }
+      end_pattern = /\A#{@lines[def_index][DEF_PATTERN, 1]}end\b/
+      end_index = ((def_index + 1)...@lines.count).find { |index| @lines[index].match?(end_pattern) }
       return unless end_index && error_index.between?(def_index, end_index)
 
       (def_index + 1)...end_index
